@@ -1,6 +1,7 @@
 """CLI entry point — argparse subcommand registration and dispatch."""
 
 import argparse
+from utils import finite_float
 import sys
 
 from decision import RICE_HELP, DMATRIX_HELP, ICE_HELP, cmd_rice, cmd_dmatrix, cmd_ice
@@ -58,9 +59,9 @@ def main():
     p = subparsers.add_parser("dcf", help="DCF valuation", description=DCF_HELP,
                                formatter_class=argparse.RawDescriptionHelpFormatter)
     add_common_args(p)
-    p.add_argument("--rate", type=float, default=0.10, help="Discount rate (WACC), default 0.10")
-    p.add_argument("--growth", type=float, default=0.03, help="Perpetual growth rate, default 0.03")
-    p.add_argument("--shares", type=float, default=0, help="Shares outstanding (optional)")
+    p.add_argument("--rate", type=finite_float, default=0.10, help="Discount rate (WACC), default 0.10")
+    p.add_argument("--growth", type=finite_float, default=0.03, help="Perpetual growth rate, default 0.03")
+    p.add_argument("--shares", type=finite_float, default=0, help="Shares outstanding (optional)")
 
     p = subparsers.add_parser("eva", help="Economic Value Added", description=EVA_HELP,
                                formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -94,7 +95,7 @@ def main():
 
     # Quantitative investment
     def add_periods_per_year(p):
-        p.add_argument("--periods-per-year", type=float, default=252,
+        p.add_argument("--periods-per-year", type=finite_float, default=252,
                        help="Periods per year for annualization (default 252 trading days; "
                             "use 12 for monthly data, 52 for weekly data)")
 

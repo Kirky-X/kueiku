@@ -34,7 +34,7 @@ A pre-flight checklist for any data analysis, organized by the analysis lifecycl
 
 ### Stage 4 — Reporting (what gets decided)
 
-9. **Confirmation bias** — signal: the write-up contains only evidence for the favored conclusion; null results and disconfirming cuts are absent → check: require a "What would change my mind" section carrying the strongest counter-evidence found; a report without one is advocacy, not analysis.
+9. **Confirmation bias** — signal: the write-up contains only evidence for the favored conclusion; null results and disconfirming cuts are absent → check: require a "What would change my mind" section carrying the strongest counter-evidence found; Do not invent counter-evidence: write the strongest plausible competing explanation, what observation would separate it from the favored one, what was actually checked, and what remains unknown. In consequential reviews, write one observable reversal criterion before checking the data; a weak opposing story does not validate the conclusion.
 
 ## Output Template
 ```
@@ -55,4 +55,5 @@ Mixed — the individual biases are well documented in the judgment-and-decision
 ## Source
 Heuristics-and-biases research program (Tversky & Kahneman); Geckoboard's statistical fallacies collection.
 Provenance: bias coverage absorbed from [awesome-concepts](https://github.com/lukasz-madon/awesome-concepts) README Fallacies section (CC0 1.0 license) and [knowledge-skills](https://github.com/deciqAI/knowledge-skills) `logical-fallacies` / `sunk-cost-fallacy` / `narrative-fallacy` (MIT license); lifecycle structure, trigger signals, and check actions authored for kueiku, absorbed 2026-09.
+[Sellier, Scopelliti & Morewedge (2019)](https://pubmed.ncbi.nlm.nih.gov/31347444/) found less confirmation-biased choice in a specific training-and-case setting; this supports testing rival explanations, not a claim that this checklist or an LLM prompt yields the same effect. Admission: Fold the opposing-explanation check into the existing reporting step.
 Admission: Build (new entry) — owns stage-by-stage bias checking across the analysis lifecycle; existing data-analysis entries assume unbiased measurement.

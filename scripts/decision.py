@@ -1,6 +1,7 @@
 """Decision & prioritization methodologies — RICE / Decision Matrix / ICE"""
 
 import json
+import math
 import sys
 
 from utils import read_csv, write_output, md_table, fmt_num, fnum, inum
@@ -120,6 +121,15 @@ def cmd_dmatrix(args):
         crit = r["criterion"].strip()
         w = fnum(r["weight"], "weight", row_no)
         s = fnum(r["score"], "score", row_no)
+        if not opt or not crit or not 0 <= w <= 100:
+            print(f"Error: row {row_no}: option and criterion must be non-empty; weight must be 0–100", file=sys.stderr)
+            sys.exit(1)
+        if (opt, crit) in data:
+            print(f"Error: row {row_no}: duplicate option/criterion pair: {opt!r}, {crit!r}", file=sys.stderr)
+            sys.exit(1)
+        if crit in weights and not math.isclose(weights[crit], w, rel_tol=0, abs_tol=1e-9):
+            print(f"Error: row {row_no}: inconsistent weight for criterion {crit!r}", file=sys.stderr)
+            sys.exit(1)
         if opt not in options:
             options.append(opt)
         if crit not in criteria:
@@ -127,7 +137,15 @@ def cmd_dmatrix(args):
         data[(opt, crit)] = s
         weights[crit] = w
 
+    missing = [(opt, crit) for opt in options for crit in criteria if (opt, crit) not in data]
+    if missing:
+        opt, crit = missing[0]
+        print(f"Error: missing score for option {opt!r}, criterion {crit!r} ({len(missing)} missing); do not substitute zero", file=sys.stderr)
+        sys.exit(1)
     total_weight = sum(weights.values())
+    if total_weight <= 0:
+        print("Error: at least one criterion must have positive weight", file=sys.stderr)
+        sys.exit(1)
     if abs(total_weight - 100) > 1:
         print(f"Warning: Total weight = {total_weight}% (should be 100%)", file=sys.stderr)
 
@@ -137,7 +155,7 @@ def cmd_dmatrix(args):
         total = 0
         detail = {}
         for crit in criteria:
-            s = data.get((opt, crit), 0)
+            s = data[(opt, crit)]
             w = weights.get(crit, 0) / 100.0
             weighted = s * w
             total += weighted
@@ -147,6 +165,12 @@ def cmd_dmatrix(args):
 
     ranked = sorted(options, key=lambda o: totals[o], reverse=True)
 
+    def leaders(scores):
+        best = max(scores.values())
+        return sorted(opt for opt, score in scores.items()
+                      if math.isclose(score, best, rel_tol=1e-9, abs_tol=1e-12))
+
+    co_leaders = leaders(totals)
     sensitivity = []
     for crit in criteria:
         orig_w = weights[crit]
@@ -155,17 +179,18 @@ def cmd_dmatrix(args):
         for opt in options:
             nt = 0
             for c in criteria:
-                s = data.get((opt, c), 0)
+                s = data[(opt, c)]
                 w = weights[c] / 100.0
                 if c == crit:
                     w = new_w / 100.0
                 nt += s * w
             new_totals[opt] = nt
-        new_ranked = sorted(options, key=lambda o: new_totals[o], reverse=True)
-        changed = new_ranked[0] != ranked[0]
+        reduced_leaders = leaders(new_totals)
+        changed = reduced_leaders != co_leaders
         sensitivity.append({
             "criterion": crit, "orig_weight": orig_w,
-            "winner_if_reduced": new_ranked[0], "changed": changed,
+            "winner_if_reduced": reduced_leaders[0] if len(reduced_leaders) == 1 else None,
+            "leaders_if_reduced": reduced_leaders, "changed": changed,
         })
 
     lines = ["# Decision Matrix Analysis Report\n"]
@@ -177,7 +202,7 @@ def cmd_dmatrix(args):
     for crit in criteria:
         row = [crit, f"{weights[crit]}%"]
         for opt in options:
-            row.append(f"{data.get((opt, crit), 0):.0f}")
+            row.append(f"{data[(opt, crit)]:g}")
         table_rows.append(row)
     total_row = ["**Total**", ""]
     for opt in options:
@@ -187,7 +212,8 @@ def cmd_dmatrix(args):
 
     lines.append("## Ranking\n")
     for i, opt in enumerate(ranked, 1):
-        marker = " ← Recommended" if i == 1 else ""
+        marker = (" ← Recommended" if len(co_leaders) == 1 and opt in co_leaders else
+                 " ← Tied" if opt in co_leaders else "")
         lines.append(f"{i}. **{opt}** — {fmt_num(totals[opt])} pts{marker}")
     lines.append("")
 
@@ -197,7 +223,7 @@ def cmd_dmatrix(args):
     for s in sensitivity:
         sens_rows.append([
             s["criterion"], f"{s['orig_weight']}%",
-            s["winner_if_reduced"], "Yes ⚠️" if s["changed"] else "No"
+            ", ".join(s["leaders_if_reduced"]), "Yes ⚠️" if s["changed"] else "No"
         ])
     lines.append(md_table(sens_headers, sens_rows))
 
@@ -212,6 +238,7 @@ def cmd_dmatrix(args):
             "options": {opt: {"total": totals[opt], "details": details[opt]} for opt in options},
             "ranking": [{"rank": i + 1, "option": opt, "score": totals[opt]} for i, opt in enumerate(ranked)],
             "sensitivity": sensitivity,
+            "leaders": co_leaders,
         }
         write_output(json.dumps(result, ensure_ascii=False, indent=2), args.output)
     else:

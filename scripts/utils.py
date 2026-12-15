@@ -18,8 +18,19 @@ def read_csv(source):
         text = sys.stdin.read()
     else:
         text = Path(source).read_text(encoding="utf-8")
-    reader = csv.DictReader(io.StringIO(text))
-    rows = [row for row in reader]
+    reader = csv.DictReader(io.StringIO(text.lstrip("\ufeff")), strict=True)
+    try:
+        names = reader.fieldnames or []
+        if any(not name.strip() for name in names) or len(set(names)) != len(names):
+            raise ValueError("CSV contains blank or duplicate column names")
+        rows = []
+        for row in reader:
+            if None in row or any(value is None for value in row.values()):
+                raise ValueError(f"row {reader.line_num}: wrong number of CSV cells")
+            rows.append(row)
+    except (csv.Error, ValueError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        sys.exit(1)
     if not rows:
         where = "stdin" if (source == "-" or source is None) else f"'{source}'"
         print(f"Error: CSV input {where} is empty (no header or no data rows).", file=sys.stderr)
@@ -30,10 +41,21 @@ def read_csv(source):
 def fnum(value, field, row_no):
     """Parse a float from a CSV cell; exit with a friendly error on bad values."""
     try:
-        return float(value)
+        number = float(value)
+        if math.isfinite(number):
+            return number
     except (TypeError, ValueError):
-        print(f"Error: row {row_no}: invalid number for field '{field}': {value!r} (expected a number)", file=sys.stderr)
-        sys.exit(1)
+        pass
+    print(f"Error: row {row_no}: invalid number for field '{field}': {value!r} (expected a finite number)", file=sys.stderr)
+    sys.exit(1)
+
+
+def finite_float(value):
+    """Argparse converter; rejects NaN and infinity before computation."""
+    number = float(value)
+    if not math.isfinite(number):
+        raise ValueError("expected a finite number")
+    return number
 
 
 def inum(value, field, row_no):

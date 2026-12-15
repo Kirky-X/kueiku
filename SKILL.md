@@ -23,7 +23,7 @@ flowchart TD
     D -- Yes --> E["Ask clarifying questions, don't force a framework"]
     D -- No --> F{"Needs analysis/strategy/decision/research?"}
     F -- Yes --> G["Check routing table below → pick category → read index.md → select methodology"]
-    G --> H["Declare → read reference → gather inputs → dispatch execution → gated output"]
+    G --> H["Declare → read reference → gather inputs → execute or independently review → gated output"]
     H --> I{"Framework turns out to be a poor fit during execution?"}
     I -- Yes --> J["Stop immediately, re-route"]
     I -- No --> K["Done"]
@@ -38,7 +38,7 @@ Each category's methodology list, best-use scenarios, and minimum information re
 3. **Make usage explicit** — Tell the user which methodology is being used and why, making the analysis process traceable
 4. **Structured and verifiable output** — actionable recommendations + verification criteria
 5. **Framework fitness self-check** — After selecting a framework, verify in one sentence: "Can [framework name] directly answer [the user's core question]?" If not, re-select
-6. **Dispatch a dedicated agent for analysis** — Framework execution runs in a freshly dispatched subagent, never in the current session: session history (earlier guesses, sunk-cost framing, user tone) pollutes conclusions, while the dispatched agent receives only the question, confirmed inputs, and the framework. No dispatch capability or user opts out → execute in-session and say so
+6. **Separate execution from independent review when warranted** — Work in-session by default. For consequential choices, use a separate reviewer only when authorized and supported; share the minimum confirmed inputs and competing hypotheses, not private history or a preferred answer. A second agent is another analysis, not independent evidence.
 
 ---
 
@@ -101,7 +101,7 @@ The full intent→methodology routing, trigger signals, and alternatives are in 
 1. Declare framework and depth: "I will use [methodology name] for this analysis. Depth: [quick scan | full analysis]. Reason: [routing correspondence]; Required inputs: [list]; Expected output: [format]"
 2. Read reference: Open references/<category>/<methodology>.md to extract execution steps and output template
 3. Gather inputs: Confirm each item as required by the framework; handle missing items via the degradation path
-4. Dispatch execution (Principle 6): brief a fresh subagent with the user's original question verbatim, confirmed facts only (no session narrative or earlier guesses), framework name + reference path or extracted steps, depth, and the step-5 output gate; it outputs step by step per the reference, tagging each piece of information as fact/inference/assumption, and returns the gated conclusion
+4. Execute (Principle 6): apply the selected steps and distinguish observation, inference, and assumption. If an independent review is appropriate and permitted, provide the core question and relevant facts without sharing the proposed conclusion; reconcile disagreements against evidence, not agent votes.
 5. Output conclusion (quality gate — six checks, hard cap; do not add more):
    ✓ Directly answers the user's original question
    ✓ Includes at least one immediately actionable recommendation
