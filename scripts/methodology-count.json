@@ -1,6 +1,6 @@
 {
   "categories": 19,
-  "total_methodologies": 157,
+  "total_methodologies": 158,
   "per_category": {
     "ai-delivery": 3,
     "data-analysis": 5,
@@ -20,6 +20,6 @@
     "research-methodology": 2,
     "strategy": 27,
     "structured-thinking": 9,
-    "user-research": 5
+    "user-research": 6
   }
 }

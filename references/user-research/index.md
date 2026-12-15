@@ -10,6 +10,8 @@
 | **Maslow Hierarchy** | Physiological→Safety→Love/Belonging→Esteem→Self-Actualization 5-level needs | User need mining, product positioning, marketing appeal design, upgrade path planning | `maslow-hierarchy.md` |
 | **Qualitative Research Plan** | Goal→Method & sample→Screener→Guide→Analysis plan, full study design before fieldwork | Planning interview/diary/usability studies, turning vague research requests into actionable plans | `research-plan.md` |
 
+| **Applied Cognitive Task Analysis (ACTA)** | Elicit the cues, decisions, and stop conditions experts use | Transfer judgment to a novice, interface, or agent workflow | `cognitive-task-analysis.md` |
+
 ## Minimum Information Requirements per Methodology
 
 - **Customer Journey Map**: Requires observable user behavior path data or interviews
@@ -17,6 +19,8 @@
 - **Consumer Decision Journey**: Requires per-stage touchpoints + experience scores + churn data
 - **Maslow Hierarchy**: Requires user interview/behavior data/review mining to determine dominant need level
 - **Qualitative Research Plan**: A named decision the research feeds + access to participants matching the target behavior
+
+- **Applied Cognitive Task Analysis (ACTA)**: A bounded task, a real case, and preferably an experienced operator; artifacts alone yield provisional rules.
 
 ## Routing Trigger Signals
 
@@ -27,6 +31,8 @@
 - "User need mining / marketing appeal design / need hierarchy" → Maslow Hierarchy (primary)
 - "Research plan / interview study design / screening questions / discussion guide" → Qualitative Research Plan (primary)
 - "We want to talk to users" (vague, pre-fieldwork) → Qualitative Research Plan (primary) ⚡ If data is already collected → use Qualitative Synthesis (Research Methodology)
+
+- "A senior operator knows when to stop, but the SOP only lists steps; how do I teach that judgment to an Agent?" → Applied Cognitive Task Analysis (ACTA) (primary). If only sequencing known steps → Critical Path or Bite-Sized Plan.
 
 ## Common Combinations
 

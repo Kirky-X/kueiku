@@ -39,6 +39,7 @@
     }
   ],
   "routing_cases": [
+    {"id": "cta-expert-handoff", "category": "user-research", "prompt": "数据库验收的熟手看得出一份自验日志能不能放行，SOP 却只写了操作步骤。怎么把这种判断交给 Agent？", "kind": "trigger", "expected": "Applied Cognitive Task Analysis (ACTA)", "acceptable": []},
     {
       "id": "r01",
       "category": "problem-diagnosis",

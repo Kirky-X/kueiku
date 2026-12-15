@@ -1,6 +1,6 @@
 ---
 name: kueiku
-description: "Methodology navigation map for AI agents — an index of 157 methodologies across 19 categories. Triggers: analysis/strategy/decision/negotiation/game theory/user research/structured thinking/product discovery/go-to-market/market research/data analysis/engineering/root cause analysis/prioritization/risk rehearsal/tech selection/TDD/quantitative investment/factor investing/portfolio optimization/backtesting/engineering methods (code review, refactoring, CI-CD, observability, DDD, performance/security/API/database design, incident response playbook, Git workflow, dependency strategy, microservices). Also routes: problem diagnosis, product growth, decision making, AI delivery, execution, product philosophy, leadership, financial analysis, research methodology, industry analysis. 中文触发：方法论/分析框架/决策方法/优先级排序/根因分析/技术选型/用户研究/产品发现/结构化思考/怎么设计/选什么方案。Boundary: content summarization & structured notes → cangjie; academic search & paper writing → liuxiang; code review → diting; dependency analysis → dayv."
+description: "Methodology navigation map for AI agents — an index of 158 methodologies across 19 categories. Triggers: analysis/strategy/decision/negotiation/game theory/user research/structured thinking/product discovery/go-to-market/market research/data analysis/engineering/root cause analysis/prioritization/risk rehearsal/tech selection/TDD/quantitative investment/factor investing/portfolio optimization/backtesting/engineering methods (code review, refactoring, CI-CD, observability, DDD, performance/security/API/database design, incident response playbook, Git workflow, dependency strategy, microservices). Also routes: problem diagnosis, product growth, decision making, AI delivery, execution, product philosophy, leadership, financial analysis, research methodology, industry analysis. 中文触发：方法论/分析框架/决策方法/优先级排序/根因分析/技术选型/用户研究/产品发现/结构化思考/怎么设计/选什么方案。Boundary: content summarization & structured notes → cangjie; academic search & paper writing → liuxiang; code review → diting; dependency analysis → dayv."
 license: MIT
 metadata:
   version: "0.1.17"
@@ -42,7 +42,7 @@ Each category's methodology list, best-use scenarios, and minimum information re
 
 ---
 
-## Category Overview (19 categories × 157 methodologies)
+## Category Overview (19 categories × 158 methodologies)
 
 | # | Category | Count | Index path |
 | --- | --- | --- | --- |
@@ -50,7 +50,7 @@ Each category's methodology list, best-use scenarios, and minimum information re
 | 2 | Strategic Analysis | 27 | `references/strategy/index.md` |
 | 3 | Product & Growth | 8 | `references/product-growth/index.md` |
 | 4 | Decision Making | 16 | `references/decision-making/index.md` |
-| 5 | User Research | 5 | `references/user-research/index.md` |
+| 5 | User Research | 6 | `references/user-research/index.md` |
 | 6 | Structured Thinking | 9 | `references/structured-thinking/index.md` |
 | 7 | Product Discovery | 8 | `references/product-discovery/index.md` |
 | 8 | Go-to-Market | 9 | `references/go-to-market/index.md` |
@@ -76,7 +76,7 @@ The full intent→methodology routing, trigger signals, and alternatives are in 
 **Strategic Analysis** — situation assessment→SWOT; competitive landscape→Porter's Five Forces; business model/pricing/moat/portfolio/evolution (27 methodologies)→`strategy/index.md`
 **Product & Growth** — user needs→JTBD; growth bottleneck→AARRR; metrics→North Star
 **Decision Making** — prioritization→RICE; goal setting→OKR; risk rehearsal→Pre-mortem
-**User Research** — user journey→Customer Journey Map; empathy→Empathy Map; needs hierarchy→Maslow
+**User Research** — user journey→Customer Journey Map; empathy→Empathy Map; needs hierarchy→Maslow; expert judgment handoff→ACTA
 **Structured Thinking** — structured expression→MECE + Pyramid Principle; multi-perspective→Six Thinking Hats; problem nature→Cynefin
 **Product Discovery** — continuous discovery→Opportunity Solution Tree; interviews→The Mom Test; experiments→Experiment Design Library
 **Go-to-Market** — beachhead→Beachhead Segment; ideal customer→ICP; positioning→Positioning Strategy; offer assembly→Marketing Mix; B2B committee→Buying Center
