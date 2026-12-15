@@ -82,6 +82,12 @@ def md_table(headers, rows):
     """Generate Markdown table string."""
     if not rows:
         return "(empty table)\n"
+    def cell_text(value):
+        return (str(value).replace("\\", "\\\\").replace("|", "\\|")
+                .replace("\r\n", "<br>").replace("\r", "<br>").replace("\n", "<br>"))
+
+    headers = [cell_text(value) for value in headers]
+    rows = [[cell_text(value) for value in row] for row in rows]
     col_widths = [len(h) for h in headers]
     for row in rows:
         for i, cell in enumerate(row):
